@@ -4,51 +4,214 @@
   "receipts": [
     {
       "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
-      "query": "Check live Solana validator performance and epoch network latency health.",
+      "query": "Verify live Ethereum validator performance for validator index 2297199.",
+      "requestBody": null,
       "httpStatus": 200,
       "ok": true,
-      "durationMs": 7493,
-      "recordedAt": "2026-12-03T13:07:46.562Z",
+      "durationMs": 14947,
+      "recordedAt": "2026-12-03T15:15:04.825Z",
       "receipt": {
         "result": {
-          "miner_id": "6274",
-          "miner_name": "Telegraph general model",
-          "endpoint": "/chat",
-          "result": "I cannot access live data for Solana validator performance or epoch network latency. However, I can provide general information about what to look for when assessing these metrics.\n\n**Solana Validator Performance:**\n\nWhen evaluating Solana validator performance, you would typically look at metrics such as:\n\n*   **Uptime:** The percentage of time a validator has been online and actively participating in the network. High uptime is crucial for network stability.\n*   **Stake:** The amount of SOL staked on the validator. Higher stake generally indicates more trust and a greater incentive for the validator to perform well.\n*   **Vote Credits:** The number of votes a validator has cast. This is a measure of their participation in block production and confirmation.\n*   **Block Production:** How consistently a validator is producing new blocks.\n*   **Latency:** The time it takes for a validator to receive and process transactions, and to broadcast its own votes and blocks. Low latency is essential for fast transaction finality.\n*   **Resource Utilization:** CPU, RAM, and network bandwidth usage. Validators need to be adequately provisioned to handle the network's demands.\n\n**Epoch Network Latency Health:**\n\nEpochs on Solana are periods of time during which a specific leader is responsible for producing blocks. Network latency within an epoch relates to the speed and efficiency of communication between validators. Key indicators of healthy epoch network latency include:\n\n*   **Block Propagation Time:** The time it takes for a newly produced block to be broadcast and received by a significant portion of the validator set. Low propagation time is vital for rapid consensus.\n*   **Vote Latency:** The time it takes for validators to receive votes from other validators and for those votes to be processed.\n*   **Leader Rotation Smoothness:** How smoothly the network transitions leadership at the end of an epoch. High latency can cause delays or disruptions during this process.\n*   **Transaction Confirmation Times:** While not solely an epoch metric, overall transaction confirmation times are heavily influenced by network latency. Consistently low confirmation times suggest good network health.\n\n**Where to find this information (if you had live access):**\n\nTo get live data, you would typically consult:\n\n*   **Solana Block Explorers:** Websites like Solana Explorer, Solscan, or Solana Beach often provide real-time data on validator performance, stake, and network status.\n*   **Validator Monitoring Tools:** Dedicated tools and dashboards are used by validators and network operators to track performance metrics in real-time.\n*   **Community Dashboards:** Some community-driven projects create dashboards that aggregate and visualize network health data.",
-          "result_shape": "raw",
-          "shape_error": "no_fields_found",
+          "miner_id": "6255",
+          "miner_name": "PREFLIGHT Infrastructure Signals",
+          "endpoint": "/validator",
+          "result": {
+            "effective_balance": 32000000000
+          },
+          "result_shape": "intent",
           "format_version": 3,
-          "cost_usd": 0,
-          "duration_ms": 3514,
-          "timestamp": "2026-12-03T13:07:46.37615355Z",
-          "reasoning": "last resort, no miner could answer: invalid_params: validator_index is required (integer); unknown param \"chain\"; this intent takes: validator_index; unknown param \"query\"; this intent takes: validator_index",
+          "field_status": {
+            "effective_balance": "ok"
+          },
+          "input": {
+            "validator_index": 2297199
+          },
+          "input_schema_version": 3,
+          "cost_usd": 0.01,
+          "duration_ms": 1099,
+          "timestamp": "2026-12-03T15:15:02.609027592Z",
+          "reasoning": "Intent: intent given by the caller\nMiner: The endpoint /validator is described as serving the VALIDATOR_PERFORMANCE_VERIFY_GENERAL intent and accepts a 'query' and optional 'validator_index' parameter. The user's question is about a validator's performance and the provided parameters include the validator_index, which directly maps to the required fields for this endpoint and intent.",
           "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
           "intent_version": 2,
-          "signal_hash": "0x360fa7cca5dc3869f3923c3ae59291c12292d9cf54bc493aca85b69d368f62ee",
-          "warnings": [
-            "no miner could answer this, so it was answered by a general model"
-          ],
+          "signal_hash": "0xbf094e7640f86725973349049f039e14ada9f1e03cf19bfb7156f11ba71a4f91",
           "payments": [
             {
-              "miner": "openai",
+              "miner": "a1-preflight",
               "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
               "amount_uusdc": 10000,
-              "receipt_hash": "0xe7919cda228e7aacff4a62bd1b9ce5914e0efb06fe653f9e270b80c3726cfce0"
+              "receipt_hash": "0x295041aa1eca5ababc9cbe99e849166edbfbabff0c16883472e2879e96e2795c"
             }
           ],
-          "delivery": "last_resort"
+          "cost_usd_total": 0.01,
+          "delivery": "specialist",
+          "served_rank": 1,
+          "sources": [
+            {
+              "miner": "a1-preflight",
+              "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL"
+            }
+          ],
+          "findings": {
+            "items": [
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "453187",
+                "name": "activation_epoch",
+                "path": "$.activation_epoch",
+                "type": "integer",
+                "value": 453187
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Beacon-chain validator 2297199 is active ongoing with an effective balance of 32,000,000,000 gwei (32 ETH) and a balance of 32,006,649,542 gwei (32.006649542 ETH), and it has not been slashed, at the head state. Its withdrawal credentials a...",
+                "name": "answer",
+                "path": "$.answer",
+                "type": "string",
+                "value": "Beacon-chain validator 2297199 is active ongoing with an effective balance of 32,000,000,000 gwei (32 ETH) and a balance of 32,006,649,542 gwei (32.006649542 ETH), and it has not been slashed, at the head state. Its withdrawal credentials are type 0x01 (execution-layer withdrawal address). In epoch 493453, the last finished epoch the node keeps, it attested and earned 8,165 gwei in attestation rewards, about 2.1% a year on its effective balance (attestations only; block proposals, sync committees and MEV are not included). Public beacon nodes keep only the last few epochs, so a longer uptime record is not measured here."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "2.1",
+                "name": "attestation_apr_pct",
+                "path": "$.attestation_apr_pct",
+                "type": "number",
+                "value": 2.1
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "8165",
+                "name": "attestation_reward_gwei",
+                "path": "$.attestation_reward_gwei",
+                "type": "integer",
+                "value": 8165
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "true",
+                "name": "attested_last_epoch",
+                "path": "$.attested_last_epoch",
+                "type": "bool",
+                "value": true
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "3.2006649542e+10",
+                "name": "balance_gwei",
+                "path": "$.balance_gwei",
+                "type": "integer",
+                "value": 32006649542
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "0.95",
+                "name": "confidence",
+                "path": "$.confidence",
+                "type": "number",
+                "value": 0.95
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "3.2e+10",
+                "name": "effective_balance",
+                "path": "$.effective_balance",
+                "type": "integer",
+                "value": 32000000000
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "true",
+                "name": "found",
+                "path": "$.found",
+                "type": "bool",
+                "value": true
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "493453",
+                "name": "measured_epoch",
+                "path": "$.measured_epoch",
+                "type": "integer",
+                "value": 493453
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Beacon-chain validator 2297199 is active ongoing with an effective balance of 32,000,000,000 gwei (32 ETH) and a balance of 32,006,649,542 gwei (32.006649542 ETH), and it has not been slashed, at the head state. Its withdrawal credentials a...",
+                "name": "reason",
+                "path": "$.reason",
+                "type": "string",
+                "value": "Beacon-chain validator 2297199 is active ongoing with an effective balance of 32,000,000,000 gwei (32 ETH) and a balance of 32,006,649,542 gwei (32.006649542 ETH), and it has not been slashed, at the head state. Its withdrawal credentials are type 0x01 (execution-layer withdrawal address). In epoch 493453, the last finished epoch the node keeps, it attested and earned 8,165 gwei in attestation rewards, about 2.1% a year on its effective balance (attestations only; block proposals, sync committees and MEV are not included). Public beacon nodes keep only the last few epochs, so a longer uptime record is not measured here."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "false",
+                "name": "slashed",
+                "path": "$.slashed",
+                "type": "bool",
+                "value": false
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "active_ongoing",
+                "name": "status",
+                "path": "$.status",
+                "type": "string",
+                "value": "active_ongoing"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "2.297199e+06",
+                "name": "validator_index",
+                "path": "$.validator_index",
+                "type": "integer",
+                "value": 2297199
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "found",
+                "name": "verdict",
+                "path": "$.verdict",
+                "type": "string",
+                "value": "found"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "0x01 (execution-layer withdrawal address)",
+                "name": "withdrawal_credentials_type",
+                "path": "$.withdrawal_credentials_type",
+                "type": "string",
+                "value": "0x01 (execution-layer withdrawal address)"
+              }
+            ],
+            "raw_sha256": "c4d9139df8109b1d3f6c31bcc313ea232762e6dee49cfe9b96e0cc0b7e339304"
+          }
         },
         "receipt": {
-          "receipt_hash": "0xe7919cda228e7aacff4a62bd1b9ce5914e0efb06fe653f9e270b80c3726cfce0",
+          "receipt_hash": "0x295041aa1eca5ababc9cbe99e849166edbfbabff0c16883472e2879e96e2795c",
           "rail": "escrow",
           "payer": "0x0cb42903c5c1a095bf1303ca0185fdef36fad5ff",
-          "miner": "6274",
+          "miner": "6255",
           "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
           "amount_uusdc": "10000",
-          "epoch_id": 109,
+          "epoch_id": 110,
           "settlement": "epoch",
           "chain": "telegraph",
-          "timestamp": 1796303267
+          "timestamp": 1796310905
         }
       }
     }
