@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "network": "telegraph-anjoman-escrow",
+  "receipts": [
+    {
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "query": "Check live Solana validator performance and epoch network latency health.",
+      "httpStatus": 200,
+      "ok": true,
+      "durationMs": 7493,
+      "recordedAt": "2026-12-03T13:07:46.562Z",
+      "receipt": {
+        "result": {
+          "miner_id": "6274",
+          "miner_name": "Telegraph general model",
+          "endpoint": "/chat",
+          "result": "I cannot access live data for Solana validator performance or epoch network latency. However, I can provide general information about what to look for when assessing these metrics.\n\n**Solana Validator Performance:**\n\nWhen evaluating Solana validator performance, you would typically look at metrics such as:\n\n*   **Uptime:** The percentage of time a validator has been online and actively participating in the network. High uptime is crucial for network stability.\n*   **Stake:** The amount of SOL staked on the validator. Higher stake generally indicates more trust and a greater incentive for the validator to perform well.\n*   **Vote Credits:** The number of votes a validator has cast. This is a measure of their participation in block production and confirmation.\n*   **Block Production:** How consistently a validator is producing new blocks.\n*   **Latency:** The time it takes for a validator to receive and process transactions, and to broadcast its own votes and blocks. Low latency is essential for fast transaction finality.\n*   **Resource Utilization:** CPU, RAM, and network bandwidth usage. Validators need to be adequately provisioned to handle the network's demands.\n\n**Epoch Network Latency Health:**\n\nEpochs on Solana are periods of time during which a specific leader is responsible for producing blocks. Network latency within an epoch relates to the speed and efficiency of communication between validators. Key indicators of healthy epoch network latency include:\n\n*   **Block Propagation Time:** The time it takes for a newly produced block to be broadcast and received by a significant portion of the validator set. Low propagation time is vital for rapid consensus.\n*   **Vote Latency:** The time it takes for validators to receive votes from other validators and for those votes to be processed.\n*   **Leader Rotation Smoothness:** How smoothly the network transitions leadership at the end of an epoch. High latency can cause delays or disruptions during this process.\n*   **Transaction Confirmation Times:** While not solely an epoch metric, overall transaction confirmation times are heavily influenced by network latency. Consistently low confirmation times suggest good network health.\n\n**Where to find this information (if you had live access):**\n\nTo get live data, you would typically consult:\n\n*   **Solana Block Explorers:** Websites like Solana Explorer, Solscan, or Solana Beach often provide real-time data on validator performance, stake, and network status.\n*   **Validator Monitoring Tools:** Dedicated tools and dashboards are used by validators and network operators to track performance metrics in real-time.\n*   **Community Dashboards:** Some community-driven projects create dashboards that aggregate and visualize network health data.",
+          "result_shape": "raw",
+          "shape_error": "no_fields_found",
+          "format_version": 3,
+          "cost_usd": 0,
+          "duration_ms": 3514,
+          "timestamp": "2026-12-03T13:07:46.37615355Z",
+          "reasoning": "last resort, no miner could answer: invalid_params: validator_index is required (integer); unknown param \"chain\"; this intent takes: validator_index; unknown param \"query\"; this intent takes: validator_index",
+          "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+          "intent_version": 2,
+          "signal_hash": "0x360fa7cca5dc3869f3923c3ae59291c12292d9cf54bc493aca85b69d368f62ee",
+          "warnings": [
+            "no miner could answer this, so it was answered by a general model"
+          ],
+          "payments": [
+            {
+              "miner": "openai",
+              "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+              "amount_uusdc": 10000,
+              "receipt_hash": "0xe7919cda228e7aacff4a62bd1b9ce5914e0efb06fe653f9e270b80c3726cfce0"
+            }
+          ],
+          "delivery": "last_resort"
+        },
+        "receipt": {
+          "receipt_hash": "0xe7919cda228e7aacff4a62bd1b9ce5914e0efb06fe653f9e270b80c3726cfce0",
+          "rail": "escrow",
+          "payer": "0x0cb42903c5c1a095bf1303ca0185fdef36fad5ff",
+          "miner": "6274",
+          "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 109,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1796303267
+        }
+      }
+    }
+  ]
+}

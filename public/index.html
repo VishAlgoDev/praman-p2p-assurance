@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Praman P2P.org Assurance — Validator Staking & Multi-RPC Quorum (#45-#49)</title>
+  <style>
+    :root { --bg:#080c14; --card:#0f172a; --ink:#f8fafc; --muted:#94a3b8; --border:#1e293b; --brand:#2563eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:980px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+    header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border); }
+    .badge { display:inline-block; font-size:0.75rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; background:#1e3a8a; color:#bfdbfe; font-family:ui-monospace,monospace; }
+    h1 { font-size:1.65rem; margin:0.4rem 0 0.2rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-top:1.15rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0.85rem; }
+    label { display:block; font-size:0.78rem; font-weight:600; color:var(--muted); margin-bottom:0.3rem; }
+    input, select { width:100%; padding:0.55rem 0.7rem; background:#09101d; color:var(--ink); border:1px solid var(--border); border-radius:8px; font-size:0.88rem; }
+    button { margin-top:1rem; background:var(--brand); color:#fff; border:0; padding:0.62rem 1.2rem; border-radius:8px; font-weight:600; cursor:pointer; }
+    pre { background:#05080f; color:#e2e8f0; border:1px solid var(--border); padding:1rem; border-radius:8px; overflow:auto; font-size:0.78rem; margin-top:1rem; }
+    a { color:#60a5fa; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="badge">P2P.ORG #45-#49 · 6-RPC BLOCK CONSENSUS · VALIDATOR ASSURANCE</span>
+        <h1>Institutional Staking &amp; Multi-RPC Quorum Verifier</h1>
+        <p style="margin:0.3rem 0 0;color:var(--muted)">Cross-checks Ethereum/Sepolia/Base block-head consensus across 4-6 independent RPCs, Beaconcha.in validator effectiveness, and Solana validator quorum with SHA-256 receipts.</p>
+      </div>
+      <a href="https://praman-desk.vercel.app" target="_blank" rel="noopener">Main Clearinghouse -&gt;</a>
+    </header>
+
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label for="chain">EVM Chain for Multi-RPC Quorum (#49)</label>
+          <select id="chain">
+            <option value="sepolia" selected>Ethereum Sepolia (6 RPCs)</option>
+            <option value="ethereum">Ethereum Mainnet (6 RPCs)</option>
+            <option value="base">Base Mainnet (4 RPCs)</option>
+          </select>
+        </div>
+        <div>
+          <label for="val">Ethereum Beacon Validator Index (#45-#48)</label>
+          <input id="val" value="1">
+        </div>
+      </div>
+      <button id="run">Run Multi-RPC + Validator Quorum</button>
+      <pre id="out">Click above to query independent RPC nodes, Beaconcha.in, and Solana Mainnet validators...</pre>
+    </div>
+
+    <div class="card">
+      <strong>Verified Telegraph Protocol Escrow Receipts (Sepolia Account)</strong>
+      <div id="receipts" style="margin-top:0.5rem;font-size:0.85rem;color:var(--muted)">Loading verified Telegraph Escrow call proofs...</div>
+    </div>
+  </div>
+  <script>
+    async function loadReceipts() {
+      const el = document.getElementById('receipts');
+      try {
+        const r = await fetch('/api/telegraph-receipts');
+        const j = await r.json();
+        const rows = j.receipts || [];
+        el.innerHTML = rows.length
+          ? '<pre>' + JSON.stringify(rows, null, 2) + '</pre>'
+          : 'No stored receipts yet; live server runtime uses ANJOMAN_API_KEY when triggered with buyTelegraphSignal=true.';
+      } catch { el.textContent = 'Unable to load receipts.'; }
+    }
+    loadReceipts();
+
+    document.getElementById('run').onclick = async () => {
+      const out = document.getElementById('out');
+      out.textContent = 'Probing 6-RPC quorum, Beaconcha.in validator & Solana RPC...';
+      const r = await fetch('/api/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chain: document.getElementById('chain').value,
+          validatorIndex: document.getElementById('val').value.trim() || '1'
+        })
+      });
+      out.textContent = JSON.stringify(await r.json(), null, 2);
+    };
+  </script>
+</body>
+</html>
